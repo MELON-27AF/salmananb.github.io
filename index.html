@@ -108,6 +108,15 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .name-connector {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--accent2), transparent);
+      margin-left: 10px;
     }
     .hero-desc { color: var(--muted); font-size: 16px; line-height: 1.8; margin-bottom: 36px; }
     .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; }
@@ -289,6 +298,61 @@
       border-radius: 24px;
       z-index: -1;
     }
+    /* LOGOS SECTION */
+    #logos {
+      background: var(--surface);
+      padding: 60px 40px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .logos-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .logos-title {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 32px;
+    }
+    .logos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 30px;
+      align-items: center;
+      justify-items: center;
+    }
+    .logo-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100px;
+      height: 100px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+    .logo-item:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(79,142,247,0.15);
+    }
+    .logo-item img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      filter: brightness(1);
+      transition: filter 0.3s;
+    }
+    .logo-item:hover img {
+      filter: brightness(1.1);
+    }
     @media (max-width: 768px) {
       nav { padding: 16px 20px; }
       .nav-links { display: none; }
@@ -296,6 +360,8 @@
       .hero-inner { grid-template-columns: 1fr; gap: 40px; }
       .container { padding: 60px 20px; }
       .stats-bar-inner { grid-template-columns: repeat(2,1fr); padding: 20px; }
+      #logos { padding: 40px 20px; }
+      .logos-grid { grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 20px; }
     }
   </style>
 </head>
@@ -316,7 +382,7 @@
     <div class="hero-inner">
       <div>
         <div class="hero-tag">Open to Opportunities</div>
-        <h1>Salman Al Farizi<br><span>Novel Bajri</span></h1>
+        <h1>Salman Al Farizi<br><span>Novel Bajri<div class="name-connector"></div></span></h1>
         <p class="hero-desc">
           Network Engineer & IT Professional. Cum Laude graduate with 1+ year of real industry experience
           in telecom and banking infrastructure. IEEE published researcher in SDN & 5G.
@@ -327,14 +393,9 @@
         </div>
       </div>
       <div>
-        <!-- PHOTO: Replace the div below with your actual photo -->
-        <!-- <img src="photo.jpg" alt="Salman Al Farizi Novel Bajri"> -->
         <div class="photo-wrap">
           <div class="photo-glow"></div>
-          <div class="photo-placeholder">
-            <div style="font-size:48px;">📸</div>
-            <div>Add your photo here<br><span style="color:var(--accent);">src="photo.jpg"</span></div>
-          </div>
+          <img src="Salman_halfbody_nobg_upscale.png" alt="Salman Al Farizi Novel Bajri">
         </div>
       </div>
     </div>
@@ -348,6 +409,29 @@
       <div><div class="stats-bar-num">Top 500</div><div class="stats-bar-label">Ericsson Asia Pacific</div></div>
     </div>
   </div>
+
+  <section id="logos">
+    <div class="logos-container">
+      <div class="logos-title">Where I've Worked & Been Recognized</div>
+      <div class="logos-grid">
+        <div class="logo-item">
+          <img src="logo-telkom.png" alt="Telkom University">
+        </div>
+        <div class="logo-item">
+          <img src="logo-adaptive.png" alt="Adaptive Network Lab">
+        </div>
+        <div class="logo-item">
+          <img src="logo-diskominfo.png" alt="Diskominfo">
+        </div>
+        <div class="logo-item">
+          <img src="logo-bca.png" alt="BCA">
+        </div>
+        <div class="logo-item">
+          <img src="logo-zte.png" alt="ZTE">
+        </div>
+      </div>
+    </div>
+  </section>
 
   <section id="experience">
     <div class="container">
@@ -438,7 +522,7 @@
             <span class="tag">SDN</span><span class="tag">5G</span><span class="tag">Python</span><span class="tag">Network Emulation</span>
           </div>
           <!-- UPDATE: Replace # with your IEEE paper DOI/link -->
-          <a href="#" class="project-link">IEEE ICWT 2024 →</a>
+          <a href="https://ieeexplore.ieee.org/document/10674705" class="project-link">IEEE ICWT 2024 →</a>
         </div>
         <div class="project-card fade-in">
           <div class="project-icon">🔍</div>
@@ -448,7 +532,7 @@
             <span class="tag">CNN-LSTM</span><span class="tag">SDN</span><span class="tag">Edge AI</span><span class="tag">Python</span>
           </div>
           <!-- UPDATE: Replace # with your IEEE paper DOI/link -->
-          <a href="#" class="project-link">IEEE ICCIT 2025 →</a>
+          <a href="https://ieeexplore.ieee.org/document/11167362" class="project-link">IEEE ICCIT 2025 →</a>
         </div>
         <div class="project-card fade-in">
           <div class="project-icon">⚙️</div>
@@ -457,7 +541,7 @@
           <div class="project-tags">
             <span class="tag">Microservices</span><span class="tag">WebSocket</span><span class="tag">Docker</span><span class="tag">SDN</span>
           </div>
-          <a href="#" class="project-link">View Details →</a>
+          <a href="https://github.com/adaptivenetworklab/cloud-sdn.git" class="project-link">View Details →</a>
         </div>
         <div class="project-card fade-in">
           <div class="project-icon">📊</div>
@@ -467,7 +551,16 @@
             <span class="tag">Excel VBA</span><span class="tag">Automation</span><span class="tag">Banking IT</span>
           </div>
           <!-- UPDATE: Add GitHub link if available, or remove -->
-          <a href="#" class="project-link">View Project →</a>
+          <a href="https://canva.link/pjj10mcb6nxrwvj" class="project-link">View Project →</a>
+        </div>
+        <div class="project-card fade-in">
+          <div class="project-icon">🏗️</div>
+          <div class="project-title">NetFlux5G</div>
+          <div class="project-desc">Interactive graphical application for designing, simulating, and exporting 5G, wireless, and container-based network topologies with drag-and-drop GUI and Mininet script export.</div>
+          <div class="project-tags">
+            <span class="tag">5G</span><span class="tag">Network Simulation</span><span class="tag">SDN</span><span class="tag">Mininet</span><span class="tag">Python</span>
+          </div>
+          <a href="https://canva.link/dronntzsf0pv5er" class="project-link">View Details →</a>
         </div>
       </div>
     </div>
@@ -572,7 +665,7 @@
         <div class="contact-links">
           <a href="mailto:salmanalfarizinovelbajri@gmail.com" class="contact-link">✉️ Email Me</a>
           <a href="https://www.linkedin.com/in/salmananb/" target="_blank" class="contact-link">💼 LinkedIn</a>
-          <a href="tel:+6281295952062" class="contact-link">📱 +62 812 9595 2062</a>
+          <a href="https://wa.me/6281295952062" class="contact-link">📱 +62 812 9595 2062</a>
         </div>
       </div>
     </div>
