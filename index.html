@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Salman Al Farizi — Network Engineer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --surface: #12121a;
+      --surface2: #1a1a26;
+      --accent: #4f8ef7;
+      --accent2: #7c3aed;
+      --accent3: #06d6a0;
+      --text: #e8e8f0;
+      --muted: #6b6b80;
+      --border: #2a2a3a;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(79,142,247,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(79,142,247,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(10,10,15,0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--accent);
+      letter-spacing: -0.5px;
+    }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.05em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    section { position: relative; z-index: 1; }
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 120px 40px 80px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      width: 100%;
+    }
+    .hero-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      color: var(--accent3);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .hero-tag::before { content: ''; width: 30px; height: 1px; background: var(--accent3); }
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(36px, 5vw, 60px);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -2px;
+      margin-bottom: 24px;
+    }
+    h1 span {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-desc { color: var(--muted); font-size: 16px; line-height: 1.8; margin-bottom: 36px; }
+    .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn {
+      padding: 12px 28px;
+      border-radius: 6px;
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+      display: inline-block;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: #3a7ef0; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(79,142,247,0.3); }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+    .hero-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      transition: all 0.2s;
+    }
+    .stat-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+    .stat-card.wide {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, rgba(79,142,247,0.08), rgba(124,58,237,0.08));
+      border-color: rgba(79,142,247,0.25);
+    }
+    .stat-number { font-family: 'Syne', sans-serif; font-size: 32px; font-weight: 800; color: var(--accent); line-height: 1; margin-bottom: 6px; }
+    .stat-label { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); letter-spacing: 0.05em; text-transform: uppercase; }
+    .stats-bar {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      z-index: 1;
+    }
+    .stats-bar-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 28px 40px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      text-align: center;
+    }
+    .stats-bar-num { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 800; color: var(--accent); }
+    .stats-bar-label { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 4px; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 80px 40px; }
+    .section-header { margin-bottom: 48px; }
+    .section-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-tag::before { content: ''; width: 20px; height: 1px; background: var(--accent); }
+    h2 { font-family: 'Syne', sans-serif; font-size: clamp(28px, 4vw, 42px); font-weight: 800; letter-spacing: -1.5px; line-height: 1.1; }
+    #experience { background: var(--surface); }
+    .exp-list { display: flex; flex-direction: column; gap: 8px; }
+    .exp-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 32px;
+      cursor: pointer;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .exp-item::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: linear-gradient(to bottom, var(--accent), var(--accent2));
+      transform: scaleY(0);
+      transition: transform 0.3s;
+    }
+    .exp-item:hover::before, .exp-item.active::before { transform: scaleY(1); }
+    .exp-item:hover, .exp-item.active { border-color: rgba(79,142,247,0.3); background: var(--surface2); }
+    .exp-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
+    .exp-company { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 17px; color: var(--text); }
+    .exp-role { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--accent); margin-top: 4px; }
+    .exp-period {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+      background: var(--surface);
+      padding: 4px 12px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .exp-body { margin-top: 20px; display: none; }
+    .exp-item.active .exp-body { display: block; }
+    .exp-body ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .exp-body ul li { color: var(--muted); font-size: 14px; padding-left: 20px; position: relative; line-height: 1.7; }
+    .exp-body ul li::before { content: '→'; position: absolute; left: 0; color: var(--accent); font-size: 12px; }
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .project-card:hover { border-color: rgba(79,142,247,0.4); transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
+    .project-icon { width: 44px; height: 44px; border-radius: 10px; background: linear-gradient(135deg, var(--accent), var(--accent2)); display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 16px; }
+    .project-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 17px; margin-bottom: 8px; }
+    .project-desc { color: var(--muted); font-size: 13px; line-height: 1.7; margin-bottom: 16px; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+    .tag { font-family: 'DM Mono', monospace; font-size: 10px; padding: 3px 9px; border-radius: 4px; background: rgba(79,142,247,0.08); color: var(--accent); border: 1px solid rgba(79,142,247,0.2); }
+    .project-link { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--accent3); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; transition: gap 0.2s; }
+    .project-link:hover { gap: 10px; }
+    #skills { background: var(--surface); }
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .skill-group { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
+    .skill-group-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 13px; color: var(--accent); margin-bottom: 14px; }
+    .skill-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+    .chip { font-family: 'DM Mono', monospace; font-size: 11px; padding: 4px 11px; border-radius: 20px; background: var(--surface2); color: var(--text); border: 1px solid var(--border); transition: all 0.2s; }
+    .chip:hover { background: rgba(79,142,247,0.12); border-color: var(--accent); color: var(--accent); }
+    .achievements-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+    .achievement-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; display: flex; gap: 14px; align-items: flex-start; transition: all 0.2s; }
+    .achievement-card:hover { border-color: rgba(79,142,247,0.3); transform: translateY(-3px); }
+    .achievement-icon { font-size: 22px; flex-shrink: 0; }
+    .achievement-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 13px; margin-bottom: 3px; }
+    .achievement-sub { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--muted); }
+    #contact { background: linear-gradient(135deg, rgba(79,142,247,0.06), rgba(124,58,237,0.06)); border-top: 1px solid var(--border); }
+    .contact-inner { text-align: center; max-width: 600px; margin: 0 auto; }
+    .contact-inner h2 { margin-bottom: 16px; }
+    .contact-inner p { color: var(--muted); margin-bottom: 36px; font-size: 16px; }
+    .contact-links { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    .contact-link { display: flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 8px; text-decoration: none; font-family: 'DM Mono', monospace; font-size: 12px; border: 1px solid var(--border); color: var(--text); transition: all 0.2s; background: var(--surface); }
+    .contact-link:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.3); }
+    footer { text-align: center; padding: 28px; border-top: 1px solid var(--border); font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); position: relative; z-index: 1; }
+    .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+    /* PHOTO */
+    .photo-wrap { position: relative; max-width: 340px; margin: 0 auto; }
+    .photo-wrap img, .photo-placeholder {
+      width: 100%;
+      border-radius: 20px;
+      display: block;
+      border: 2px solid var(--border);
+    }
+    .photo-placeholder {
+      aspect-ratio: 1;
+      background: var(--surface);
+      border: 2px dashed var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: var(--muted);
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      text-align: center;
+      padding: 20px;
+    }
+    .photo-glow {
+      position: absolute;
+      inset: -20px;
+      background: radial-gradient(circle at center, rgba(79,142,247,0.15), transparent 70%);
+      border-radius: 24px;
+      z-index: -1;
+    }
+    @media (max-width: 768px) {
+      nav { padding: 16px 20px; }
+      .nav-links { display: none; }
+      #hero { padding: 100px 20px 60px; }
+      .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+      .container { padding: 60px 20px; }
+      .stats-bar-inner { grid-template-columns: repeat(2,1fr); padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-logo">SALMAN.ANB</div>
+    <ul class="nav-links">
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#achievements">Achievements</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section id="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-tag">Open to Opportunities</div>
+        <h1>Salman Al Farizi<br><span>Novel Bajri</span></h1>
+        <p class="hero-desc">
+          Network Engineer & IT Professional. Cum Laude graduate with 1+ year of real industry experience
+          in telecom and banking infrastructure. IEEE published researcher in SDN & 5G.
+        </p>
+        <div class="hero-cta">
+          <a href="#contact" class="btn btn-primary">Get in Touch</a>
+          <a href="#experience" class="btn btn-outline">View Experience</a>
+        </div>
+      </div>
+      <div>
+        <!-- PHOTO: Replace the div below with your actual photo -->
+        <!-- <img src="photo.jpg" alt="Salman Al Farizi Novel Bajri"> -->
+        <div class="photo-wrap">
+          <div class="photo-glow"></div>
+          <div class="photo-placeholder">
+            <div style="font-size:48px;">📸</div>
+            <div>Add your photo here<br><span style="color:var(--accent);">src="photo.jpg"</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats-bar">
+    <div class="stats-bar-inner">
+      <div><div class="stats-bar-num">1+</div><div class="stats-bar-label">Years Experience</div></div>
+      <div><div class="stats-bar-num">2</div><div class="stats-bar-label">IEEE Publications</div></div>
+      <div><div class="stats-bar-num">3.58</div><div class="stats-bar-label">GPA Cum Laude</div></div>
+      <div><div class="stats-bar-num">Top 500</div><div class="stats-bar-label">Ericsson Asia Pacific</div></div>
+    </div>
+  </div>
+
+  <section id="experience">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="section-tag">Career</div>
+        <h2>Work Experience</h2>
+      </div>
+      <div class="exp-list">
+        <div class="exp-item active fade-in">
+          <div class="exp-header">
+            <div>
+              <div class="exp-company">PT ZTE Indonesia</div>
+              <div class="exp-role">IP Technical</div>
+            </div>
+            <div class="exp-period">Nov 2025 – Present</div>
+          </div>
+          <div class="exp-body">
+            <ul>
+              <li>Executed network migration projects across multiple sites applying L3 routing protocols, IP addressing schemes, and standardized MoP documentation — ensuring zero service disruption and consistent deployment quality.</li>
+              <li>Designed and maintained IPRAN network topology diagrams and master data including site IDs, IP addressing schemes, and link parameters — ensuring architecture accuracy across deployment records.</li>
+              <li>Performed link capacity expansion and post-deployment validation through bandwidth utilization analysis, L2/L3 connectivity testing, and fault isolation to ensure network reliability.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="exp-item fade-in">
+          <div class="exp-header">
+            <div>
+              <div class="exp-company">PT ZTE Indonesia</div>
+              <div class="exp-role">Project Management Officer</div>
+            </div>
+            <div class="exp-period">Aug 2025 – Oct 2025</div>
+          </div>
+          <div class="exp-body">
+            <ul>
+              <li>Coordinated end-to-end project operations across HR, procurement, and finance functions to ensure on-time delivery of network rollout activities.</li>
+              <li>Managed onboarding and access provisioning including VPN setup and system configuration, while screening technical candidates to accelerate team readiness.</li>
+              <li>Oversaw procurement (PR/PO) processes and tracked project revenue milestones by aligning delivery timelines with billing schedules.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="exp-item fade-in">
+          <div class="exp-header">
+            <div>
+              <div class="exp-company">PT Bank Central Asia Tbk</div>
+              <div class="exp-role">IT Network Infrastructure</div>
+            </div>
+            <div class="exp-period">Jan 2025 – Jul 2025</div>
+          </div>
+          <div class="exp-body">
+            <ul>
+              <li>Strengthened banking network stability by analyzing VLAN paths, STP topology, and device reachability — reducing recurring L2 connectivity issues by 20%.</li>
+              <li>Developed Excel VBA automation scripts for network reporting and data collection, cutting manual workload by 40% and improving data accuracy across banking IT operations.</li>
+              <li>Enhanced incident response through real-time alert triage and L2/L3 fault isolation, reducing critical downtime by 25% while improving network reliability by 15%.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="exp-item fade-in">
+          <div class="exp-header">
+            <div>
+              <div class="exp-company">Diskominfo Jawa Barat</div>
+              <div class="exp-role">E-Government — Network Intern</div>
+            </div>
+            <div class="exp-period">Jun 2024 – Aug 2024</div>
+          </div>
+          <div class="exp-body">
+            <ul>
+              <li>Deployed and configured full network infrastructure for 10+ government events including VLAN, DHCP, and security policies — supporting up to 500 concurrent users.</li>
+              <li>Conducted data-driven QoS analysis across 60+ institutions, delivering a recommendation for 33% capacity increase to eliminate service congestion.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="section-tag">Research</div>
+        <h2>Projects & Publications</h2>
+      </div>
+      <div class="projects-grid">
+        <div class="project-card fade-in">
+          <div class="project-icon">🌐</div>
+          <div class="project-title">SEMU5G</div>
+          <div class="project-desc">SDN-based 5G Core Network Emulator. Achieved 20% improvement in modeling accuracy and 15% reduction in testing time.</div>
+          <div class="project-tags">
+            <span class="tag">SDN</span><span class="tag">5G</span><span class="tag">Python</span><span class="tag">Network Emulation</span>
+          </div>
+          <!-- UPDATE: Replace # with your IEEE paper DOI/link -->
+          <a href="#" class="project-link">IEEE ICWT 2024 →</a>
+        </div>
+        <div class="project-card fade-in">
+          <div class="project-icon">🔍</div>
+          <div class="project-title">Anomaly Detection in SDN</div>
+          <div class="project-desc">Edge-deployed CNN-LSTM model for real-time anomaly detection in Software Defined Networks. Practical implementation for production environments.</div>
+          <div class="project-tags">
+            <span class="tag">CNN-LSTM</span><span class="tag">SDN</span><span class="tag">Edge AI</span><span class="tag">Python</span>
+          </div>
+          <!-- UPDATE: Replace # with your IEEE paper DOI/link -->
+          <a href="#" class="project-link">IEEE ICCIT 2025 →</a>
+        </div>
+        <div class="project-card fade-in">
+          <div class="project-icon">⚙️</div>
+          <div class="project-title">Microservice SDN Controller</div>
+          <div class="project-desc">Microservice-based SDN Controller with WebSocket Protocol. 10% increase in network stability and 20% performance improvement in multi-tenant slicing.</div>
+          <div class="project-tags">
+            <span class="tag">Microservices</span><span class="tag">WebSocket</span><span class="tag">Docker</span><span class="tag">SDN</span>
+          </div>
+          <a href="#" class="project-link">View Details →</a>
+        </div>
+        <div class="project-card fade-in">
+          <div class="project-icon">📊</div>
+          <div class="project-title">Network Reporting Automation</div>
+          <div class="project-desc">Excel VBA automation for network reporting pipelines at PT Bank Central Asia, cutting manual operational workload by 40%.</div>
+          <div class="project-tags">
+            <span class="tag">Excel VBA</span><span class="tag">Automation</span><span class="tag">Banking IT</span>
+          </div>
+          <!-- UPDATE: Add GitHub link if available, or remove -->
+          <a href="#" class="project-link">View Project →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="section-tag">Expertise</div>
+        <h2>Skills & Tools</h2>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-group fade-in">
+          <div class="skill-group-title">🌐 Networking & Infrastructure</div>
+          <div class="skill-chips">
+            <span class="chip">VLAN</span><span class="chip">OSPF</span><span class="chip">STP</span>
+            <span class="chip">DHCP</span><span class="chip">NAT</span><span class="chip">LAN/WAN</span>
+            <span class="chip">IPRAN</span><span class="chip">L2/L3</span><span class="chip">IP Subnetting</span>
+            <span class="chip">Network Monitoring</span><span class="chip">Capacity Planning</span>
+          </div>
+        </div>
+        <div class="skill-group fade-in">
+          <div class="skill-group-title">💻 Systems & DevOps</div>
+          <div class="skill-chips">
+            <span class="chip">Linux</span><span class="chip">Docker</span><span class="chip">Kubernetes</span>
+            <span class="chip">Git</span><span class="chip">Grafana</span><span class="chip">ElasticNet</span>
+            <span class="chip">Network Automation</span>
+          </div>
+        </div>
+        <div class="skill-group fade-in">
+          <div class="skill-group-title">🧑‍💻 Programming & Data</div>
+          <div class="skill-chips">
+            <span class="chip">Python</span><span class="chip">SQL</span><span class="chip">Excel VBA</span>
+            <span class="chip">JavaScript</span><span class="chip">C</span><span class="chip">Java</span>
+          </div>
+        </div>
+        <div class="skill-group fade-in">
+          <div class="skill-group-title">🤝 Soft Skills</div>
+          <div class="skill-chips">
+            <span class="chip">Analytical Thinking</span><span class="chip">Problem Solving</span>
+            <span class="chip">Leadership</span><span class="chip">Public Speaking</span>
+            <span class="chip">Cross-functional Collaboration</span><span class="chip">Technical Documentation</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="achievements" style="background:var(--surface);">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="section-tag">Recognition</div>
+        <h2>Achievements & Certifications</h2>
+      </div>
+      <div class="achievements-grid">
+        <div class="achievement-card fade-in">
+          <div class="achievement-icon">🏆</div>
+          <div><div class="achievement-title">Ericsson Edge Top 500</div><div class="achievement-sub">Asia Pacific Awardee · 2024/2025</div></div>
+        </div>
+        <div class="achievement-card fade-in">
+          <div class="achievement-icon">📄</div>
+          <div><div class="achievement-title">2× IEEE Published</div><div class="achievement-sub">ICWT 2024 · ICCIT 2025</div></div>
+        </div>
+        <div class="achievement-card fade-in">
+          <div class="achievement-icon">🎓</div>
+          <div><div class="achievement-title">ZTE Scholarship Awardee</div><div class="achievement-sub">2024</div></div>
+        </div>
+        <div class="achievement-card fade-in">
+          <div class="achievement-icon">🥇</div>
+          <div><div class="achievement-title">IndonesiaNext Top 11</div><div class="achievement-sub">7,400+ Participants · Telkomsel 2024</div></div>
+        </div>
+        <div class="achievement-card fade-in">
+          <div class="achievement-icon">🏅</div>
+          <div><div class="achievement-title">Huawei ICT Competition</div><div class="achievement-sub">National Finalist · 2023</div></div>
+        </div>
+        <div class="achievement-card fade-in">
+          <div class="achievement-icon">🏅</div>
+          <div><div class="achievement-title">CCI Summit 2024</div><div class="achievement-sub">Data Research Competition Finalist</div></div>
+        </div>
+        <div class="achievement-card fade-in">
+          <div class="achievement-icon">📜</div>
+          <div><div class="achievement-title">Huawei HCIA-Datacom</div><div class="achievement-sub">Certified ICT Associate · 2024</div></div>
+        </div>
+        <div class="achievement-card fade-in">
+          <div class="achievement-icon">📜</div>
+          <div><div class="achievement-title">Cisco NetAcad Riders</div><div class="achievement-sub">Silver Certificate · Mar 2024</div></div>
+        </div>
+        <div class="achievement-card fade-in">
+          <div class="achievement-icon">📜</div>
+          <div><div class="achievement-title">MOS Excel 2019</div><div class="achievement-sub">Microsoft Office Specialist Associate</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="contact-inner fade-in">
+        <div class="section-tag" style="justify-content:center;">Let's Connect</div>
+        <h2>Get In Touch</h2>
+        <p>Open to new opportunities in IT, Network Engineering, and ODP programs. Let's talk!</p>
+        <div class="contact-links">
+          <a href="mailto:salmanalfarizinovelbajri@gmail.com" class="contact-link">✉️ Email Me</a>
+          <a href="https://www.linkedin.com/in/salmananb/" target="_blank" class="contact-link">💼 LinkedIn</a>
+          <a href="tel:+6281295952062" class="contact-link">📱 +62 812 9595 2062</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Salman Al Farizi Novel Bajri · Hosted on GitHub Pages</p>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.exp-item').forEach(item => {
+      item.addEventListener('click', () => {
+        const isActive = item.classList.contains('active');
+        document.querySelectorAll('.exp-item').forEach(i => i.classList.remove('active'));
+        if (!isActive) item.classList.add('active');
+      });
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
